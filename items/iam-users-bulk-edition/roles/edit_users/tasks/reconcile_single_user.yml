@@ -20,7 +20,8 @@
             'user_id': none,
             'is_new_user': false,
             'enabled': false,
-            'email': user.email
+            'email': user.email,
+            'state': user.state
           }
         })
       }}
@@ -60,7 +61,8 @@
                 'user_id': none,
                 'is_new_user': false,
                 'enabled': false,
-                'email': user.email
+                'email': user.email,
+                'state': user.state
               }
             })
           }}
@@ -79,7 +81,8 @@
                 'user_id': none,
                 'is_new_user': true,
                 'enabled': user.enabled | default(tenancy.defaults.enabled),
-                'email': user.email
+                'email': user.email,
+                'state': user.state
               }
             })
           }}
@@ -106,7 +109,8 @@
                     'user_id': keycloak_user_result.get('end_state',{}).get('id') if keycloak_user_result.get('end_state',{}).get('id','') != '' else keycloak_user_result.existing.id,
                     'is_new_user': keycloak_user_result.get('user_created', false),
                     'enabled': user.enabled | default(tenancy.defaults.enabled),
-                    'email': user.email
+                    'email': user.email,
+                    'state': user.state | default(tenancy.defaults.state)
                   }
                 })
               }}
